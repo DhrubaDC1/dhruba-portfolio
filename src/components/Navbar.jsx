@@ -38,6 +38,14 @@ function Navbar({ scrollToSection }) {
           </li>
           <li>
             <button
+              onClick={() => scrollToSection("blog")}
+              className="hover:text-teal-400 cursor-pointer"
+            >
+              Blog
+            </button>
+          </li>
+          <li>
+            <button
               onClick={() => scrollToSection("contact")}
               className="hover:text-teal-400 cursor-pointer"
             >
