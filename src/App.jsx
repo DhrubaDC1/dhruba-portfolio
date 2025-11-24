@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useRef, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
-import Avatar from "./components/Avatar"; // Assuming Avatar is a separate component
+const Avatar = lazy(() => import("./components/Avatar")); // Assuming Avatar is a separate component
 import About from "./components/About";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 
 function App() {
@@ -25,8 +26,10 @@ function App() {
       <Navbar scrollToSection={scrollToSection} />
       <div className="flex flex-col md:flex-row">
         {/* Left Column: Avatar */}
-        <div className="w-full md:w-2/5 sticky top-0 h-screen">
-          <Avatar />
+        <div className="w-full md:w-2/5 sticky top-0 h-screen bg-gray-900 flex items-center justify-center">
+          <Suspense fallback={<div className="text-teal-400 text-xl animate-pulse">Loading Avatar...</div>}>
+            <Avatar />
+          </Suspense>
         </div>
         {/* Right Column: Scrollable Sections */}
         <div
@@ -56,6 +59,12 @@ function App() {
             className="min-h-screen  flex items-center justify-center px-8"
           >
             <Skills />
+          </section>
+          <section
+            id="blog"
+            className="min-h-screen  flex items-center justify-center"
+          >
+            <Blog />
           </section>
           <section
             id="contact"
